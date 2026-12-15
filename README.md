@@ -36,7 +36,9 @@ model: Qwen35/Qwen3.5-397B-A17B-W4A8
 同目录下直接跑：
 
 ```bash
-pip install -r requirements.txt
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -r requirements.txt
 python -m yiju_agent --rubric rubrics/polish.yaml --case examples/polish_case.json
 ```
 
@@ -44,8 +46,34 @@ python -m yiju_agent --rubric rubrics/polish.yaml --case examples/polish_case.js
 
 样本格式见 [examples/polish_case.json](examples/polish_case.json)。影像样本要把看图记录写进 `assistant_output.image_note`，见 [examples/imaging_case.json](examples/imaging_case.json)。当前这条文本模型接口不会被当成视觉模型。
 
+加 `--out result.json` 会同时写成文件。退出码 `0` 表示打出了分，`2` 表示缺画面说明或模型输出无法对齐档位。
+
 不连模型的校验：
 
 ```bash
-python -m unittest tests/test_scoring.py
+python -m unittest tests.test_scoring
 ```
+
+## HTTP
+
+同一套打分逻辑可以起一个服务：
+
+```bash
+uvicorn yiju_agent.api:app --host 0.0.0.0 --port 8000
+```
+
+`GET /rubrics` 列出规则。`POST /score` 的正文：
+
+```json
+{
+  "rubric_id": "polish",
+  "user_instruction": "改得更正式一些，不要改数字和结论。",
+  "source": "这个方案能省大概 12% 的电，但不适合夜间高峰，建议只在白天用。",
+  "assistant_output": {
+    "type": "text",
+    "text": "该方案预计可降低约 12% 的用电量，但不适用于夜间高峰时段，建议仅在白天启用。"
+  }
+}
+```
+
+模型地址仍读 `config.yaml`。服务只接收你已经拿到的文本或画面说明，不会去操作手机上的小布。
