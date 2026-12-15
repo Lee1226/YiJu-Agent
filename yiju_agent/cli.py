@@ -14,6 +14,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="按评分规则给助手回复打分")
     parser.add_argument("--rubric", required=True, help="规则 YAML 路径")
     parser.add_argument("--case", required=True, help="待评样本 JSON 路径")
+    parser.add_argument("--config", default="config.yaml", help="模型配置，默认 config.yaml")
     parser.add_argument("--out", default="", help="可选，把结果写入该文件")
     args = parser.parse_args(argv)
 
@@ -33,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
         ),
         meta=dict(raw.get("meta") or {}),
     )
-    result = ScoringAgent(ChatClient()).score(rubric, case)
+    result = ScoringAgent(ChatClient(config_path=args.config)).score(rubric, case)
     text = json.dumps(result.to_dict(), ensure_ascii=False, indent=2)
     if args.out:
         Path(args.out).write_text(text + "\n", encoding="utf-8")

@@ -1,0 +1,5 @@
+base_url: http://172.27.13.54:8888/v1
+api_key: not-needed
+model: Qwen35/Qwen3.5-397B-A17B-W4A8
+enable_thinking: false
+timeout: 180

@@ -26,13 +26,21 @@
 
 ## 运行
 
+模型地址和模型名写在 [config.yaml](config.yaml)，一般不用再 export：
+
+```yaml
+base_url: http://172.27.13.54:8888/v1
+model: Qwen35/Qwen3.5-397B-A17B-W4A8
+```
+
+同目录下直接跑：
+
 ```bash
 pip install -r requirements.txt
-export YIJU_BASE_URL=http://172.27.13.54:8888/v1
-export YIJU_API_KEY=not-needed
-export YIJU_MODEL=Qwen35/Qwen3.5-397B-A17B-W4A8
 python -m yiju_agent --rubric rubrics/polish.yaml --case examples/polish_case.json
 ```
+
+换一份配置用 `--config other.yaml`。环境变量 `YIJU_BASE_URL`、`YIJU_MODEL`、`YIJU_API_KEY`、`YIJU_TIMEOUT`、`YIJU_ENABLE_THINKING` 若已设置，会覆盖配置文件。
 
 样本格式见 [examples/polish_case.json](examples/polish_case.json)。影像样本要把看图记录写进 `assistant_output.image_note`，见 [examples/imaging_case.json](examples/imaging_case.json)。当前这条文本模型接口不会被当成视觉模型。
 

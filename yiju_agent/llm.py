@@ -5,7 +5,9 @@ import os
 import re
 from dataclasses import dataclass
 
-from openai import OpenAI
+from pathlib import Path
+
+import yaml
 
 
 @dataclass
@@ -18,18 +20,36 @@ class LLMSettings:
 
     @classmethod
     def from_env(cls) -> "LLMSettings":
+        return cls.load()
+
+    @classmethod
+    def load(cls, path: str | Path | None = None) -> "LLMSettings":
+        file_data = _read_config_file(path)
+        def pick(name: str, env: str, default: str) -> str:
+            if os.environ.get(env):
+                return os.environ[env]
+            if name in file_data and file_data[name] is not None:
+                return str(file_data[name])
+            return default
+
+        thinking_raw = os.environ.get("YIJU_ENABLE_THINKING")
+        if thinking_raw is None:
+            thinking_raw = str(file_data.get("enable_thinking", "false"))
         return cls(
-            base_url=os.environ.get("YIJU_BASE_URL", "http://127.0.0.1:8888/v1"),
-            api_key=os.environ.get("YIJU_API_KEY", "not-needed"),
-            model=os.environ.get("YIJU_MODEL", "Qwen35/Qwen3.5-397B-A17B-W4A8"),
-            enable_thinking=os.environ.get("YIJU_ENABLE_THINKING", "false").lower() == "true",
-            timeout=float(os.environ.get("YIJU_TIMEOUT", "180")),
+            base_url=pick("base_url", "YIJU_BASE_URL", "http://127.0.0.1:8888/v1"),
+            api_key=pick("api_key", "YIJU_API_KEY", "not-needed"),
+            model=pick("model", "YIJU_MODEL", "Qwen35/Qwen3.5-397B-A17B-W4A8"),
+            enable_thinking=thinking_raw.lower() == "true",
+            timeout=float(pick("timeout", "YIJU_TIMEOUT", "180")),
         )
 
 
+
 class ChatClient:
-    def __init__(self, settings: LLMSettings | None = None) -> None:
-        self.settings = settings or LLMSettings.from_env()
+    def __init__(self, settings: LLMSettings | None = None, config_path: str | Path | None = None) -> None:
+        from openai import OpenAI
+
+        self.settings = settings or LLMSettings.load(config_path)
         self._client = OpenAI(
             base_url=self.settings.base_url,
             api_key=self.settings.api_key,
@@ -49,6 +69,23 @@ class ChatClient:
         )
         content = response.choices[0].message.content or ""
         return parse_json_object(content)
+
+
+def _read_config_file(path: str | Path | None) -> dict:
+    candidates = []
+    if path:
+        candidates.append(Path(path))
+    else:
+        candidates.append(Path("config.yaml"))
+    for candidate in candidates:
+        if candidate.is_file():
+            data = yaml.safe_load(candidate.read_text(encoding="utf-8")) or {}
+            if not isinstance(data, dict):
+                raise ValueError(f"配置文件必须是对象: {candidate}")
+            return data
+    if path:
+        raise FileNotFoundError(path)
+    return {}
 
 
 def parse_json_object(text: str) -> dict:
