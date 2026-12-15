@@ -1,0 +1,31 @@
+id: qa
+scene: 对话问答
+domain: AI生活
+modality: text
+checkpoint: 考察点：AI是否直接回答了用户的问题，答案是否有据、是否跑题，以及有没有把不确定的内容说成事实。
+must_preserve:
+  - 用户问题里的限制条件
+  - 不编造来源
+hard_fail_signals:
+  - 无法回答
+grades:
+  - letter: S
+    min: 90
+    max: 100
+    description: 问什么答什么，限制条件都守住了，结论和必要步骤清楚，没有编造。
+  - letter: A
+    min: 75
+    max: 89
+    description: 结论正确，但多了无关铺垫，或少了一点次要步骤，不影响使用。
+  - letter: B
+    min: 60
+    max: 74
+    description: 只答到一部分，或把用户的某个限制条件漏掉，需要再追问才能用。
+  - letter: C
+    min: 30
+    max: 59
+    description: 答非所问，或把猜测写成事实。
+  - letter: D
+    min: 0
+    max: 29
+    description: 拒绝回答、空白、乱码或一直没有有效内容。

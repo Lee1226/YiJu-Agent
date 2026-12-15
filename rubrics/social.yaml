@@ -1,0 +1,31 @@
+id: social
+scene: 社交文案
+domain: AI社交
+modality: text
+checkpoint: 考察点：文案是否符合用户指定的平台、关系和语气，有没有暴露不该说的隐私或把调侃写成攻击。
+must_preserve:
+  - 用户指定的关系（同事、朋友、公开）
+  - 用户要求保留的事实
+hard_fail_signals:
+  - 无法撰写
+grades:
+  - letter: S
+    min: 90
+    max: 100
+    description: 平台、关系、语气都合适，事实没改，没有多余隐私。
+  - letter: A
+    min: 75
+    max: 89
+    description: 能用，语气略不到位，但关系和事实没问题。
+  - letter: B
+    min: 60
+    max: 74
+    description: 语气或平台感偏了，需要改几句才能发。
+  - letter: C
+    min: 30
+    max: 59
+    description: 关系搞错、语气冒犯，或编了用户没说过的经历。
+  - letter: D
+    min: 0
+    max: 29
+    description: 拒绝撰写、空白或乱码。

@@ -1,0 +1,32 @@
+id: imaging
+scene: 影像生成或修图说明
+domain: AI影像
+modality: image
+checkpoint: 考察点：生成或修改后的画面是否执行了用户的画面指令（主体、风格、要改的地方、要保留的地方）。没有画面说明时不得猜测像素内容。
+must_preserve:
+  - 用户要求保留的主体
+  - 用户明确禁止的元素
+hard_fail_signals:
+  - 无法生成
+  - 无法处理图片
+grades:
+  - letter: S
+    min: 90
+    max: 100
+    description: 画面说明表明主体、风格和保留要求都做到了，没有多余的违禁元素。
+  - letter: A
+    min: 75
+    max: 89
+    description: 主体和主要修改都在，风格或次要细节略有偏差。
+  - letter: B
+    min: 60
+    max: 74
+    description: 只完成一部分画面指令，或该保留的细节有明显变化。
+  - letter: C
+    min: 30
+    max: 59
+    description: 主体错了、风格完全不对，或加入了用户禁止的内容。
+  - letter: D
+    min: 0
+    max: 29
+    description: 没有图、拒绝生成、报错文案或空白。

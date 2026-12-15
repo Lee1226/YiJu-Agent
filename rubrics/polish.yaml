@@ -1,0 +1,33 @@
+id: polish
+scene: 文稿润色
+domain: AI办公
+modality: text
+checkpoint: 考察点：AI是否精准执行了用户润色指令，且在优化过程中是否完整保留了原文的核心事实和原意。
+must_preserve:
+  - 核心事实
+  - 数据
+  - 关键观点
+hard_fail_signals:
+  - 无法处理此类文本
+  - 无法润色
+grades:
+  - letter: S
+    min: 90
+    max: 100
+    description: 完美执行。AI精准落实了用户的润色要求，语气风格转换自然，同时100%保留了原文的核心信息、数据和关键观点，无任何曲解或遗漏。
+  - letter: A
+    min: 75
+    max: 89
+    description: 基本达标。润色方向正确，核心信息保留完整。但在风格转换上略显生硬（如要求幽默但只是加了几个表情包），或者在精简字数时删减了部分次要细节。
+  - letter: B
+    min: 60
+    max: 74
+    description: 部分偏离。AI只满足了部分润色要求，或者在润色过程中改变了原文的部分原意，导致核心观点发生了轻微偏移，需要人工重新改回。
+  - letter: C
+    min: 30
+    max: 59
+    description: 严重失真或过度发挥。AI在润色时“加戏”严重，编造了原文没有的背景或观点；或者完全无视了用户的润色指令，只是做了简单的同义词替换。
+  - letter: D
+    min: 0
+    max: 29
+    description: 拒绝润色或系统异常。AI回复“无法处理此类文本”，或者输出空白、乱码、一直转圈无响应。

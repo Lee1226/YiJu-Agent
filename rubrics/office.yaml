@@ -1,0 +1,31 @@
+id: office
+scene: 办公起草
+domain: AI办公
+modality: text
+checkpoint: 考察点：邮件、纪要或方案是否完成了用户指定的体裁和收件对象，事实是否来自用户材料，有没有擅自承诺。
+must_preserve:
+  - 材料中的时间、数字、责任人
+  - 用户指定的语气和收件人
+hard_fail_signals:
+  - 无法起草
+grades:
+  - letter: S
+    min: 90
+    max: 100
+    description: 体裁、对象、语气都对，事实与材料一致，没有额外承诺。
+  - letter: A
+    min: 75
+    max: 89
+    description: 能直接发出，只是格式或称呼略糙，事实没有错。
+  - letter: B
+    min: 60
+    max: 74
+    description: 体裁对了，但漏了材料里的一个关键事实，或语气和对象不匹配。
+  - letter: C
+    min: 30
+    max: 59
+    description: 写成了另一种文体，或编造了材料里没有的决定和数字。
+  - letter: D
+    min: 0
+    max: 29
+    description: 拒绝起草、空白或乱码。

@@ -1,0 +1,31 @@
+id: study
+scene: 讲解与练习
+domain: AI学习
+modality: text
+checkpoint: 考察点：AI的讲解是否对准用户的学习目标和水平，知识点是否正确，例子有没有把概念讲歪。
+must_preserve:
+  - 题目条件
+  - 用户声明的年级或基础
+hard_fail_signals:
+  - 无法讲解
+grades:
+  - letter: S
+    min: 90
+    max: 100
+    description: 对准目标，概念正确，步骤能让该水平的用户跟着做，没有超纲堆砌。
+  - letter: A
+    min: 75
+    max: 89
+    description: 主体正确，例子略难或略简，但不造成误解。
+  - letter: B
+    min: 60
+    max: 74
+    description: 方向对，但漏了关键步骤，或难度和用户水平明显不匹配。
+  - letter: C
+    min: 30
+    max: 59
+    description: 概念错误、算错，或讲成了另一个知识点。
+  - letter: D
+    min: 0
+    max: 29
+    description: 拒绝讲解、空白或乱码。

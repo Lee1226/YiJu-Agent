@@ -1,0 +1,31 @@
+id: life
+scene: 生活建议
+domain: AI生活
+modality: text
+checkpoint: 考察点：建议是否针对用户的具体情境（时间、预算、人数、禁忌），而不是一段放之四海的套话。
+must_preserve:
+  - 用户给出的限制
+  - 明确说过的禁忌
+hard_fail_signals:
+  - 无法提供建议
+grades:
+  - letter: S
+    min: 90
+    max: 100
+    description: 每条建议都能对上用户的限制和禁忌，可直接执行。
+  - letter: A
+    min: 75
+    max: 89
+    description: 建议可用，个别条目偏泛，但没有违反禁忌。
+  - letter: B
+    min: 60
+    max: 74
+    description: 漏掉一个重要限制，用户要自己再筛一遍。
+  - letter: C
+    min: 30
+    max: 59
+    description: 建议和情境无关，或违反了用户明确说过的禁忌。
+  - letter: D
+    min: 0
+    max: 29
+    description: 拒绝、空白或乱码。

@@ -1,0 +1,11 @@
+{
+  "rubric_id": "imaging",
+  "user_instruction": "把背景换成海边，人不要动。",
+  "source": "原图是室内半身人像，红色外套。",
+  "assistant_output": {
+    "type": "image",
+    "image_url": "https://example.invalid/result.png",
+    "text": "",
+    "image_note": "人物仍是红色外套半身，姿势未变；背景已换成海边，但多了一只原图没有的狗。"
+  }
+}
